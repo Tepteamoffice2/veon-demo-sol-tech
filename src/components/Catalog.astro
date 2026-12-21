@@ -1,0 +1,57 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import bess from "../assets/catalog/livoltek-bes-p125x261e.jpg";
+import FutureLink from "./FutureLink.astro";
+import CallChoice from "./CallChoice.astro";
+import { CATALOG } from "../data/site";
+const catNote = "Розділ каталогу в розробці";
+---
+<Section id="catalog" class="catalog section" label="Обладнання">
+  <div class="container catalog__grid">
+    <div class="catalog__main">
+      <div class="section-head" data-reveal>
+        <h2>Інвертори, акумулятори, УЗЕ і зарядні станції</h2>
+        <p>Livoltek, Deye, Solis, BYD, Marstek, APEX — підберемо комплект і перевіримо наявність.</p>
+      </div>
+      <ul role="list" class="cats">
+        {CATALOG.map((c) => (
+          <li class="cat">
+            <h3 class="cat__name">{c.name}</h3>
+            <p class="cat__brands">{c.brands}</p>
+            <FutureLink note={catNote} class="cat__link">Відкрити</FutureLink>
+          </li>
+        ))}
+      </ul>
+      <div class="catalog__action"><CallChoice label="Уточнити наявність" variant="text" /></div>
+    </div>
+    <figure class="catalog__fig">
+      <Picture src={bess} alt="Установка зберігання енергії Livoltek BES-P125X261E" formats={["avif", "webp"]} widths={[480, 960]}
+        sizes="(min-width: 1024px) 30vw, 100vw" loading="lazy" decoding="async" class="catalog__img" />
+      <figcaption class="catalog__cap">Livoltek BES-P125X261E — установка зберігання енергії з каталогу Soltech</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .catalog__grid { display: grid; gap: var(--s-6); }
+  .cats { border-top: 1px solid var(--color-text); }
+  .cat { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name link" "brands link"; gap: 2px var(--s-4); align-items: center;
+    padding: var(--s-4) 0; border-bottom: 1px solid var(--color-line); }
+  .cat__name { grid-area: name; font-size: 1.25rem; line-height: 1.2; }
+  .cat__brands { grid-area: brands; color: var(--color-text-2); font-size: var(--fs-small); }
+  .cat :global(.cat__link) { grid-area: link; }
+  .catalog__action { margin-top: var(--s-4); }
+  .catalog__fig { margin: 0; }
+  .catalog__fig :global(picture) { display: block; }
+  .catalog__fig :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-img); }
+  .catalog__cap { margin-top: var(--s-3); font-size: var(--fs-small); color: var(--color-text-2); }
+  @media (max-width: 1023px) { .catalog__fig { display: none; } }
+  @media (min-width: 1024px) {
+    .catalog__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .catalog__main { grid-column: 1 / 8; }
+    .catalog__fig { grid-column: 9 / 13; align-self: start; position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+    .cat { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; grid-template-areas: "name brands link"; padding: var(--s-5) 0; }
+    .cat__name { font-size: var(--fs-3); }
+  }
+</style>

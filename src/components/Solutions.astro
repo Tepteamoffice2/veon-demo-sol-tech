@@ -1,0 +1,87 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallChoice from "./CallChoice.astro";
+import { SOLUTIONS, SEGMENT_LABEL } from "../data/site";
+const lineNote = "Сторінка напряму в розробці";
+---
+<Section id="solutions" rec="R-103" class="solutions section" label="Рішення">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2>СЕС і резервне живлення для бізнесу, будинку й квартири</h2>
+      <p>Повний цикл «під ключ»: від аудиту і підбору обладнання до монтажу, запуску та сервісу.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Тип об'єкта" data-tabs>
+      {SOLUTIONS.map((s, i) => (
+        <button type="button" role="tab" class="tabs__tab" id={`tab-${s.segment}`} aria-controls={`panel-${s.segment}`}
+          aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab={s.segment}>{SEGMENT_LABEL[s.segment]}</button>
+      ))}
+      <span class="tabs__ink" aria-hidden="true"></span>
+    </div>
+
+    {SOLUTIONS.map((s) => (
+      <div class="panel" role="tabpanel" id={`panel-${s.segment}`} aria-labelledby={`tab-${s.segment}`} data-panel={s.segment} tabindex="0">
+        <p class="panel__seg">{SEGMENT_LABEL[s.segment]}</p>
+        <ul role="list" class="panel__lines">
+          {s.lines.map((l) => (
+            <li class="line">
+              <h3 class="line__title">{l.title}</h3>
+              <p class="line__text">{l.text}</p>
+              <FutureLink note={lineNote}>Сторінка напряму</FutureLink>
+            </li>
+          ))}
+        </ul>
+        <div class="panel__side">
+          <p class="panel__label">Обладнання, з яким працюємо</p>
+          <dl class="equip">
+            {s.equipment.map((e) => (<div class="equip__row"><dt>{e.term}</dt><dd>{e.items}</dd></div>))}
+          </dl>
+          <CallChoice label="Отримати розрахунок телефоном" />
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 36rem; border-bottom: 1px solid var(--color-text); margin-bottom: var(--s-6); }
+  .tabs__tab { min-height: var(--tap); padding: 0 var(--s-3); border: 0; border-radius: var(--radius) var(--radius) 0 0; background: transparent; color: var(--color-text);
+    font: 600 var(--fs-small)/1 var(--font-body); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out); }
+  .tabs__tab:hover { background: var(--color-well); }
+  .tabs__tab:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+  .tabs__ink { position: absolute; left: 0; bottom: -1px; width: calc(100% / 3); height: 100%; z-index: -1; background: var(--color-accent);
+    border-radius: var(--radius) var(--radius) 0 0; transform: translateX(calc(var(--tab-i, 0) * 100%)); transition: transform var(--dur-fast) var(--ease-out); }
+  .tabs { isolation: isolate; }
+  .tabs__tab[aria-selected="true"]:hover { background: transparent; }
+  /* Without JS every panel is visible and the ink has no meaning */
+  :global(html:not(.js)) .tabs { display: none; }
+  .panel { display: grid; gap: var(--s-6); padding-bottom: var(--s-6); }
+  .panel[hidden] { display: none; }
+  .panel__seg { grid-column: 1 / -1; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-2); line-height: 1.05; }
+  :global(.js) .panel__seg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .panel:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 8px; }
+  :global(.js) .panel:not([hidden]) { animation: panel-in var(--dur-fast) var(--ease-out); }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } }
+  .panel__lines { display: grid; gap: var(--s-6); }
+  .line { display: grid; gap: var(--s-2); justify-items: start; }
+  .line__title { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-3); line-height: 1.15; max-width: 22ch; }
+  .line__text { max-width: 34rem; }
+  .panel__side { display: grid; gap: var(--s-4); align-content: start; justify-items: start; }
+  .panel__label { font-size: var(--fs-small); color: var(--color-text-2); }
+  .equip { margin: 0; width: 100%; border-top: 1px solid var(--color-line); }
+  .equip__row { display: grid; gap: 2px; padding: var(--s-3) 0; border-bottom: 1px solid var(--color-line); }
+  .equip dt { font-weight: 600; }
+  .equip dd { margin: 0; color: var(--color-text-2); }
+
+  @media (min-width: 1024px) {
+    .panel { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .panel__lines { grid-column: 1 / 8; }
+    .panel__side { grid-column: 8 / 13; }
+    .line__title { font-size: clamp(1.75rem, 1rem + 1.4vw, 2.25rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .panel:not([hidden]) { animation: none; }
+    .tabs__ink { transition: none; }
+  }
+</style>

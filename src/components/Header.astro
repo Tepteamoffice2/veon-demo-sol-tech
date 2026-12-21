@@ -1,0 +1,101 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import CallChoice from "./CallChoice.astro";
+import FutureLink from "./FutureLink.astro";
+import { NAV, CONTACTS, HOURS, FUTURE_SECTIONS, FUTURE_NOTE } from "../data/site";
+---
+<header class="site-header" data-header data-rec="R-101">
+  <div class="container site-header__in">
+    <Logo />
+    <nav class="nav" aria-label="Розділи головної">
+      <ul role="list" class="nav__list">
+        {NAV.map((n) => <li><a class="nav__link" href={n.href} data-nav>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <ul role="list" class="header-phones" aria-label="Телефони">
+      {CONTACTS.map((c) => (
+        <li><a class="phone-link" href={`tel:${c.tel}`}><span class="phone-link__city">{c.city}</span><span class="phone-link__num">{c.phone}</span></a></li>
+      ))}
+    </ul>
+    <div class="header-mobile">
+      <CallChoice variant="header" align="right" />
+      <details class="menu" data-menu>
+        <summary class="menu__toggle" aria-label="Меню">
+          <Icon name="menu" size={24} class="menu__icon-open" />
+          <Icon name="close" size={24} class="menu__icon-close" />
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Розділи головної (меню)">
+            <ul role="list" class="menu__list">
+              {NAV.map((n) => <li><a class="menu__link" href={n.href} data-menu-link>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="menu__future">
+            <p class="menu__label">Розділи сайту</p>
+            <ul role="list">
+              {FUTURE_SECTIONS.map((s) => <li><FutureLink note={FUTURE_NOTE}>{s}</FutureLink></li>)}
+            </ul>
+          </div>
+          <div class="menu__contacts">
+            {CONTACTS.map((c) => (
+              <a class="phone-link" href={`tel:${c.tel}`}><span class="phone-link__city">{c.city}</span><span class="phone-link__num">{c.phone}</span></a>
+            ))}
+            <p class="menu__hours">{HOURS}</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h); background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line); transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+  :global(.js) .site-header.is-over-hero { background: var(--color-accent); border-bottom-color: transparent; }
+  .site-header__in { height: 100%; display: flex; align-items: center; gap: var(--s-5); }
+  .nav { margin-left: auto; }
+  .nav__list { display: flex; gap: var(--s-1); }
+  .nav__link { position: relative; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-2);
+    font-size: var(--fs-small); font-weight: 600; text-decoration: none; color: var(--color-text); }
+  .nav__link::after { content: ""; position: absolute; left: var(--s-2); right: var(--s-2); bottom: 8px; height: 2px; background: var(--color-text);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out); }
+  .nav__link:hover::after, .nav__link[aria-current="true"]::after { transform: scaleX(1); }
+  .header-phones { display: flex; gap: var(--s-5); padding-left: var(--s-5); border-left: 1px solid var(--color-line); }
+  .header-phones .phone-link__city { font-size: 0.8125rem; color: var(--color-text-2); }
+  .is-over-hero .header-phones .phone-link__city { color: var(--color-text); }
+  .is-over-hero .header-phones { border-left-color: var(--color-text); }
+  .header-phones .phone-link { gap: 0; }
+  .header-phones .phone-link__num { font-size: var(--fs-small); }
+  .header-mobile { display: none; margin-left: auto; align-items: center; gap: var(--s-2); }
+
+  .menu > summary { list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu__toggle { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--radius); cursor: pointer; color: var(--color-text); }
+  .menu__toggle:hover { background: var(--color-well); }
+  .is-over-hero .menu__toggle:hover { background: var(--color-bg); }
+  .menu__toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  :global(.menu__icon-close) { display: none; }
+  .menu[open] :global(.menu__icon-open) { display: none; }
+  .menu[open] :global(.menu__icon-close) { display: block; }
+  .menu__panel { position: fixed; inset: var(--header-h) 0 0 0; overflow-y: auto; overscroll-behavior: contain; background: var(--color-bg);
+    padding: var(--s-5) var(--space) var(--s-7); display: grid; align-content: start; gap: var(--s-6); border-top: 1px solid var(--color-line); }
+  .menu__list { display: grid; }
+  .menu__link { display: flex; align-items: center; min-height: 56px; font-family: var(--font-display); font-weight: 700; font-size: 1.625rem;
+    text-decoration: none; color: var(--color-text); border-bottom: 1px solid var(--color-line); }
+  .menu__label { font-size: var(--fs-small); color: var(--color-text-2); margin-bottom: var(--s-2); }
+  .menu__future ul { display: grid; }
+  .menu__contacts { display: grid; gap: var(--s-2); }
+  .menu__contacts .phone-link__num { font-size: 1.25rem; }
+  .menu__hours { color: var(--color-text-2); font-size: var(--fs-small); }
+  .site-header:has(.menu[open]) { background: var(--color-bg); }
+  .header-mobile :global(.call__panel) { position: fixed; left: auto; right: var(--space); top: calc(var(--header-h) + var(--s-2)); width: 20rem; max-width: calc(100% - 2 * var(--space)); min-width: 0; }
+
+  @media (max-width: 1199px) {
+    .nav, .header-phones { display: none; }
+    .header-mobile { display: flex; }
+  }
+  @media (max-width: 359px) {
+    .header-mobile :global(.call__toggle span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  }
+</style>

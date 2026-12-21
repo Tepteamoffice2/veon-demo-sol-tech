@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { CONTACTS, HOURS } from "../data/site";
+---
+<Section id="contacts" rec="R-101" class="contacts" label="Контакти">
+  <div class="container">
+    <div class="contacts__head" data-reveal>
+      <h2>Подзвоніть у найближчий офіс</h2>
+      <p>Розрахунок станції, кредит і сервіс — по телефону.</p>
+    </div>
+    <ul role="list" class="offices">
+      {CONTACTS.map((c) => (
+        <li class="office">
+          <h3 class="office__city">{c.city}</h3>
+          <a class="office__phone num" href={`tel:${c.tel}`}><Icon name="phone" size={28} />{c.phone}</a>
+          <p class="office__addr">м. {c.city}, {c.address}</p>
+          <p class="office__hours">{HOURS}</p>
+          <a class="link-action office__map" href={c.map} target="_blank" rel="noopener">Адреса на карті<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  :global(.contacts) { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--section-y); }
+  .contacts__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-7); max-width: 40rem; }
+  .contacts__head p { font-size: var(--fs-lead); line-height: 1.45; }
+  .offices { display: grid; gap: var(--s-7); }
+  .office { display: grid; gap: var(--s-2); justify-items: start; padding-top: var(--s-5); border-top: 2px solid var(--color-accent-ink); }
+  .office__city { font-size: var(--fs-1); line-height: 1; letter-spacing: -0.02em; margin-bottom: var(--s-3); }
+  .office__phone { display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--tap); font-weight: 600; font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; color: inherit; white-space: nowrap; }
+  .office__phone:hover { text-decoration-thickness: 4px; }
+  .office__addr { font-size: var(--fs-lead); margin-top: var(--s-2); }
+  .office__map:focus-visible, .office__phone:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  @media (min-width: 768px) {
+    .offices { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  }
+</style>

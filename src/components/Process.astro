@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import { STEPS } from "../data/site";
+---
+<Section id="process" rec="R-107" class="process on-dark" label="Як працюємо">
+  <div class="container process__grid">
+    <div class="process__head" data-reveal>
+      <h2>П'ять етапів від аудиту до сервісу</h2>
+      <p>18 років проєктуємо та монтуємо «під ключ» — і відповідаємо за станцію після запуску.</p>
+    </div>
+    <ol role="list" class="steps">
+      {STEPS.map((s) => (
+        <li class="step">
+          <span class="step__n num" aria-hidden="true">{s.n}</span>
+          <div>
+            <h3 class="step__title"><span class="visually-hidden">Етап {s.n}. </span>{s.title}</h3>
+            {s.note && <p class="step__note">{s.note}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>
+
+<style>
+  :global(.process) { background: var(--color-dark); color: var(--color-on-dark); padding-block: var(--band-y); }
+  .process__grid { display: grid; gap: var(--s-6); }
+  .process__head { display: grid; gap: var(--s-4); align-content: start; }
+  .process__head p { color: var(--color-on-dark-2); font-size: var(--fs-lead); line-height: 1.45; max-width: 28rem; }
+  .steps { border-top: 1px solid var(--color-on-dark-2); }
+  .step { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--s-4); align-items: baseline; padding: var(--s-5) 0; border-bottom: 1px solid var(--color-on-dark-2); }
+  .step__n { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-2); line-height: 1; color: var(--color-accent); }
+  .step__title { font-size: var(--fs-3); }
+  .step__note { margin-top: var(--s-2); color: var(--color-on-dark-2); }
+  @media (min-width: 1024px) {
+    .process__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .process__head { grid-column: 1 / 6; position: sticky; top: calc(var(--header-h) + var(--s-6)); align-self: start; }
+    .steps { grid-column: 7 / 13; }
+    .step { grid-template-columns: 6rem minmax(0, 1fr); padding: var(--s-6) 0; }
+  }
+</style>

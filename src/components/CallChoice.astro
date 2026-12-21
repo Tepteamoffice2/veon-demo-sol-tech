@@ -1,0 +1,26 @@
+---
+// «Подзвонити» → choice of city: two real tel: links. Native <details>, so it works without JS.
+import Icon from "./Icon.astro";
+import { CONTACTS } from "../data/site";
+interface Props { label?: string; variant?: "primary" | "header" | "text"; align?: "left" | "right"; class?: string; rec?: string; }
+const { label = "Подзвонити", variant = "primary", align = "left", class: cls, rec } = Astro.props;
+---
+<details class:list={["call", `call--${variant}`, `call--${align}`, cls]} data-call data-rec={rec}>
+  <summary class:list={["call__toggle", variant === "text" ? "link-action" : "btn btn--primary", variant === "header" && "btn--compact"]}>
+    {variant !== "text" && <Icon name="phone" size={18} />}
+    <span>{label}</span>
+  </summary>
+  <div class="call__panel">
+    <p class="call__title">Оберіть місто</p>
+    <ul class="call__list" role="list">
+      {CONTACTS.map((c) => (
+        <li>
+          <a class="call__link" href={`tel:${c.tel}`}>
+            <span class="call__city">{c.city}</span>
+            <span class="call__phone">{c.phone}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</details>

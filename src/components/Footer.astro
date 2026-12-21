@@ -1,0 +1,39 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { SOCIALS, FUTURE_NOTE } from "../data/site";
+const service = ["Політика конфіденційності", "Публічна оферта", "Оплата і доставка", "Обмін та повернення"];
+---
+<footer class="site-footer on-dark">
+  <div class="container footer__in">
+    <div class="footer__brand">
+      <Logo tone="light" />
+      <p>Soltech — сонячні електростанції та резервне живлення під ключ</p>
+    </div>
+    <ul role="list" class="footer__social" aria-label="Соцмережі">
+      {SOCIALS.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}
+    </ul>
+    <ul role="list" class="footer__service">
+      {service.map((s) => <li><FutureLink note={FUTURE_NOTE}>{s}</FutureLink></li>)}
+    </ul>
+    <p class="footer__copy">© 2026 Soltech</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-dark); color: var(--color-on-dark); padding-block: var(--s-6); font-size: var(--fs-small); }
+  .footer__in { display: grid; gap: var(--s-5); }
+  .footer__brand { display: grid; gap: var(--s-2); }
+  .footer__brand p { color: var(--color-on-dark-2); }
+  .footer__social, .footer__service { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .footer__social a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--color-on-dark); text-decoration: underline; text-underline-offset: 4px; }
+  .footer__social a:hover { color: var(--color-accent); }
+  .footer__social a:focus-visible { outline: 3px solid var(--color-focus-dark); outline-offset: 2px; }
+  .footer__service :global(.future-link) { font-weight: 400; }
+  .footer__copy { color: var(--color-on-dark-2); }
+  @media (min-width: 1024px) {
+    .footer__in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .footer__service { grid-column: 1; }
+    .footer__copy { grid-column: 2; text-align: right; }
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+import Section from "./Section.astro";
+import CallChoice from "./CallChoice.astro";
+import { SEGMENTS, AXIS_MAX, CONTACTS } from "../data/site";
+const axisLabel = `${AXIS_MAX} кВт`;
+---
+<Section id="hero" rec="R-101,R-103" class="hero" label="Перший екран">
+  <div class="container hero__grid">
+    <h1 class="hero__title">
+      <span class="hero__line" style="--i:0">Сонячні електростанції</span>{" "}
+      <span class="hero__line" style="--i:1">та резервне живлення</span>{" "}
+      <span class="hero__line" style="--i:2">під ключ</span>
+    </h1>
+    <p class="hero__lead">Від 5+5 кВт у квартирі до 164 кВт на заводі: аудит, проєкт, монтаж і сервіс.</p>
+
+    <fieldset class="scale" data-scale>
+      <legend class="scale__legend">Ваш об'єкт <span class="scale__hint">— оберіть, і покажемо схожі роботи</span></legend>
+      <div class="scale__rows">
+        {SEGMENTS.map((s, i) => (
+          <button type="button" class="scale__row" data-segment={s.id} aria-pressed="false" aria-controls="cases-list" style={`--i:${i}`}>
+            <span class="scale__name">{s.name}</span>
+            <span class="scale__track" aria-hidden="true">
+              <span class="scale__bar" data-bar style={`--w:${(s.max / AXIS_MAX).toFixed(4)}`}></span>
+            </span>
+            <span class="scale__range num">{s.range}</span>
+          </button>
+        ))}
+      </div>
+      <div class="scale__axis num" aria-hidden="true"><span>0</span><span>{axisLabel}</span></div>
+    </fieldset>
+
+    <div class="hero__actions">
+      <CallChoice />
+      <ul role="list" class="hero__phones">
+        {CONTACTS.map((c) => (
+          <li><a class="phone-link" href={`tel:${c.tel}`}><span class="phone-link__city">{c.city}</span><span class="phone-link__num">{c.phone}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.hero) { background: var(--color-accent); color: var(--color-accent-ink); padding-top: calc(var(--header-h) + clamp(24px, 4vw, 64px)); padding-bottom: clamp(32px, 4vw, 64px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .hero__title { font-size: var(--fs-1); line-height: 1; letter-spacing: -0.02em; max-width: 15ch; }
+  .hero__line { display: block; }
+  .hero__lead { font-size: var(--fs-lead); line-height: 1.45; max-width: 30rem; }
+
+  .scale { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .scale__legend { padding: 0; margin-bottom: var(--s-3); font-weight: 600; font-size: var(--fs-small); }
+  .scale__hint { font-weight: 400; }
+  .scale__rows { display: grid; border-top: 1px solid var(--color-text); }
+  .scale__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name range" "track track";
+    align-items: center; gap: var(--s-2) var(--s-4); min-height: 64px; padding: var(--s-3) var(--s-3); margin: 0;
+    border: 0; border-bottom: 1px solid var(--color-text); border-radius: 0; background: transparent; color: var(--color-text);
+    font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .scale__row:hover { background: var(--color-bg); }
+  .scale__row:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+  .scale__row[aria-pressed="true"] { background: var(--color-text); color: var(--color-accent); }
+  .scale__name { grid-area: name; font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.1; }
+  .scale__range { grid-area: range; font-weight: 600; font-size: var(--fs-small); white-space: nowrap; }
+  .scale__track { grid-area: track; position: relative; display: block; height: var(--bar-h); }
+  .scale__bar { position: absolute; inset: 0 auto 0 0; width: 100%; min-width: 6px; background: currentColor;
+    transform: scaleX(var(--w)); transform-origin: left center; transition: transform var(--dur-bar) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  /* when one segment is chosen, the others step back */
+  .scale.has-choice .scale__row[aria-pressed="false"] .scale__bar { background: var(--color-bar-muted); }
+  .scale__axis { display: flex; justify-content: space-between; padding: var(--s-2) var(--s-3) 0; font-size: 0.8125rem; }
+
+  .hero__actions { display: grid; gap: var(--s-3); }
+  .hero__actions :global(.call), .hero__actions :global(.call__toggle) { width: 100%; }
+  .hero__phones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+  .hero__phones .phone-link__city { font-size: var(--fs-small); }
+
+  @media (min-width: 640px) {
+    .scale__row { grid-template-columns: 9rem minmax(0, 1fr) 9rem; grid-template-areas: "name track range"; }
+    .scale__range { text-align: right; }
+    .scale__axis { margin-left: calc(9rem + var(--s-4)); margin-right: calc(9rem + var(--s-4)); padding-inline: var(--s-3); }
+    .hero__actions :global(.call), .hero__actions :global(.call__toggle) { width: auto; }
+    .hero__actions { grid-template-columns: auto 1fr; align-items: center; gap: var(--s-5); }
+    .hero__phones { display: flex; gap: var(--s-5); }
+  }
+  @media (min-width: 1024px) {
+    :global(.hero) { min-height: min(100svh, 960px); display: flex; flex-direction: column; }
+    .hero__grid { flex: 1; grid-template-rows: auto auto auto; align-content: center; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s-4); }
+    .hero__title { grid-column: 1 / 9; grid-row: 1 / 3; max-width: none; }
+    .hero__lead { grid-column: 9 / 13; grid-row: 1; align-self: end; }
+    .hero__actions { grid-column: 9 / 13; grid-row: 2; align-self: end; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+    .hero__actions :global(.call), .hero__actions :global(.call__toggle) { width: 100%; }
+    .hero__phones { display: grid; grid-template-columns: 1fr 1fr; }
+    .scale { grid-column: 1 / 13; grid-row: 3; margin-top: var(--s-8); }
+    .scale__track { height: 16px; }
+    .scale__row { grid-template-columns: 12rem minmax(0, 1fr) 10rem; padding-inline: var(--s-4); }
+    .scale__name { font-size: var(--fs-3); }
+    .scale__axis { margin-left: calc(12rem + var(--s-4) + var(--s-4)); margin-right: calc(10rem + var(--s-4) + var(--s-4)); padding-inline: 0; }
+  }
+
+  /* Motion 1–2: first screen rises line by line, bars grow from zero. Text is visible without JS. */
+  :global(.js) .hero__line, :global(.js) .scale__row { animation: rise var(--dur) var(--ease-out) both; animation-delay: calc(var(--i) * 60ms); }
+  :global(.js) .scale__row { animation-delay: calc(180ms + var(--i) * 60ms); }
+  :global(.js) .scale__bar { animation: grow var(--dur-bar) var(--ease-out) both; animation-delay: calc(300ms + var(--i, 0) * 40ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @media (max-width: 639px) {
+    @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+    :global(.js) .scale__bar { animation-duration: 500ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .hero__line, :global(.js) .scale__row, :global(.js) .scale__bar { animation: none; }
+    .scale__bar, .scale__row { transition: none; }
+  }
+</style>

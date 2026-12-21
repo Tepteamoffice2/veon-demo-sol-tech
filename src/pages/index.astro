@@ -1,0 +1,32 @@
+---
+import "@fontsource/moderustic/700.css";
+import "@fontsource/wix-madefor-text/400.css";
+import "@fontsource/wix-madefor-text/600.css";
+import displayFont from "@fontsource/moderustic/files/moderustic-cyrillic-700-normal.woff2?url";
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Cases from "../components/Cases.astro";
+import Solutions from "../components/Solutions.astro";
+import Process from "../components/Process.astro";
+import Financing from "../components/Financing.astro";
+import Catalog from "../components/Catalog.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+---
+<Base lang="uk" title="СЕС і резервне живлення під ключ — Київ, Дніпро | Soltech"
+  description="Сонячні електростанції та резервне живлення для бізнесу, будинку й квартири під ключ: аудит, монтаж, сервіс 24/7. Київ і Дніпро.">
+  <link slot="head" rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23FFD12F%22/%3E%3Crect x=%226%22 y=%2214%22 width=%2220%22 height=%224%22 fill=%22%23191A17%22/%3E%3C/svg%3E" />
+  <link slot="head" rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+  <Header slot="header" />
+  <Hero />
+  <Cases />
+  <Solutions />
+  <Process />
+  <Financing />
+  <Catalog />
+  <Contacts />
+  <Fragment slot="footer"><Footer /><CallBar /></Fragment>
+</Base>
+<script src="../scripts/main.ts"></script>

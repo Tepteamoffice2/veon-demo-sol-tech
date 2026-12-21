@@ -1,0 +1,61 @@
+/* Hallmark · shape: custom (hero → index of works → switcher → pinned steps → band → index → close) · genre: modern-minimal · theme: custom · job: hire · idea: "Шкала об'єктів: від 5+5 кВт у квартирі до 164 кВт на заводі — один вибір сегмента налаштовує всю сторінку" · vibe: "інженерно, тепло, жовте поле бренду, кіловати як графіка"
+ * paper: #F4F3EE · accent: #FFD12F (field) · display: Moderustic · body: Wix Madefor Text · hero: Counter — жовте поле, H1 зліва, селектор-шкала Квартира/Будинок/Бізнес з смугами кВт, «Подзвонити» і два номери · nav: логотип, 6 якорів, справа два номери з містами (не кнопка) · footer: вузька графітова смуга, логотип і службові FutureLink · imagery: client photos (кейси), без фото в hero · signature: смужка 5+5 кВт поруч зі 164 кВт
+ * axes: light/geometric-sans/chromatic-yellow · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (logo is a wordmark until the client sends the SVG), every case uses the photo of its own case page; a typographic plate with the kW figure stays as the fallback */
+/* Hallmark · waive 23 · #hero and #contacts fill the viewport with #FFD12F · posture committed: the brand yellow is the field of the first screen and of the close, approved in design/concept.md §5 (≈25–30 % of the page), always with graphite text 12:1 */
+/* Hallmark · waive 39b · button.scale__row is 64px · the rows of the scale selector are the hero visual (name, kW bar, range), sized by design/concept.md «три строки по 64 px», not marketing buttons */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): filled from design/concept.md; waivers go right below it. */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour roles */
+  --color-bg: #F4F3EE;          /* aluminium paper */
+  --color-well: #E8E6DE;        /* financing, row hover */
+  --color-text: #191A17;        /* graphite: text, primary button, bars, focus ring */
+  --color-text-2: #5B5A53;      /* secondary text on light */
+  --color-accent: #FFD12F;      /* brand field / selected state, never text on light */
+  --color-accent-ink: #191A17;  /* text on the yellow field (12:1) */
+  --color-dark: #1E2329;        /* process band, mobile call bar, footer */
+  --color-on-dark: #EDEBE4;
+  --color-on-dark-2: #A9ABA6;
+  --color-bar-muted: #8D8A80;   /* bars of non-selected segments */
+  --color-line: #C9C6BA;        /* decorative hairlines */
+  --color-focus: var(--color-text);
+  --color-focus-dark: var(--color-accent);
+
+  /* type */
+  --font-display: "Moderustic", system-ui, sans-serif;
+  --font-body: "Wix Madefor Text", system-ui, sans-serif;
+  --fs-1: clamp(2.25rem, 1.35rem + 3.8vw, 5rem);       /* H1, cities: 36 → 80 */
+  --fs-2: clamp(1.875rem, 1.45rem + 1.8vw, 3rem);      /* H2: 30 → 48 */
+  --fs-3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);    /* H3, kW: 22 → 28 */
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); /* 18 → 21 */
+  --fs-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);  /* 16 → 17 */
+  --fs-small: 0.9375rem;                                /* 15 */
+  --lh-tight: 1;
+  --lh-head: 1.08;
+  --lh-body: 1.6;
+
+  /* space: 4/8 scale */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+  --section-y: clamp(64px, 4rem + 4vw, 144px);
+  --band-y: clamp(64px, 3rem + 3vw, 96px);
+  --space: clamp(20px, 5vw, 80px);  /* page gutters */
+  --gap: 24px;
+  --container: 1360px;
+  --header-h: 72px;
+
+  /* shape */
+  --radius: 4px;
+  --radius-img: 2px;
+  --bar-h: 12px;
+  --tap: 48px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 220ms;
+  --dur-bar: 700ms;
+}
+@media (max-width: 1199px) {
+  :root { --header-h: 56px; }
+}

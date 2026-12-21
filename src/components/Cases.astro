@@ -1,0 +1,143 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { CASES, AXIS_MAX, FUTURE_NOTE } from "../data/site";
+const filters = [
+  { id: "all", label: "Усі" },
+  { id: "business", label: "Бізнес" },
+  { id: "house", label: "Будинок" },
+  { id: "flat", label: "Квартира" },
+];
+const caseNote = "Сторінка об'єкта в розробці";
+---
+<Section id="cases" rec="R-106,R-107" class="cases section" label="Реалізовані об'єкти">
+  <div class="container">
+    <div class="cases__top">
+      <div class="section-head" data-reveal>
+        <h2>250+ об'єктів — від квартири до заводу</h2>
+        <p>Від найбільшого до найменшого: потужність, тип об'єкта і результат.</p>
+      </div>
+      <div class="filter" role="group" aria-label="Показати об'єкти">
+        {filters.map((f) => (
+          <button type="button" class="filter__btn" data-filter={f.id} aria-pressed={f.id === "all" ? "true" : "false"} aria-controls="cases-list">{f.label}</button>
+        ))}
+        <a class="link-action cases__sol" href="#solutions" data-sol-link hidden>Рішення для бізнесу</a>
+      </div>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-cases-status></p>
+
+    <div class="cases__grid">
+      <ol role="list" class="cases__list" id="cases-list" data-bars>
+        {CASES.map((c, i) => (
+          <li class="case" data-case={c.id} data-segment={c.segment} style={`--i:${i}`}>
+            <div class="case__head">
+              <h3 class="case__name"><FutureLink note={caseNote} class="fl-quiet">{c.name}</FutureLink></h3>
+              <p class="case__kind">{c.kind}{c.city && <>, {c.city}</>}</p>
+            </div>
+            <p class="case__kw"><span class="case__num num">{c.kwLabel}</span> кВт</p>
+            <span class="case__track" aria-hidden="true"><span class="case__bar" style={`--w:${(c.kw / AXIS_MAX).toFixed(4)}`}></span></span>
+            {c.details && <p class="case__details">{c.details}</p>}
+            {c.photo && (
+              <Picture src={c.photo} alt="" formats={["avif", "webp"]} widths={[192]} sizes="96px" loading="lazy" decoding="async" class="case__thumb" />
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <div class="preview" aria-hidden="true">
+        <div class="preview__stage">
+          {CASES.map((c) => (
+            <figure class="preview__fig" data-preview={c.id}>
+              {c.photo ? (
+                <Picture src={c.photo} alt={c.photoAlt ?? ""} formats={["avif", "webp"]} widths={[560, 1100]} sizes="(min-width: 1024px) 38vw, 100vw" loading="lazy" decoding="async" class="preview__img" />
+              ) : (
+                <div class="plate">
+                  <span class="plate__kw num">{c.kwLabel}<span> кВт</span></span>
+                  <span class="plate__note">Зображення клієнта</span>
+                </div>
+              )}
+              <figcaption class="preview__cap"><strong>{c.name}</strong>{" "}{c.kind}{c.city && <>, {c.city}</>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="cases__more">
+      <FutureLink note={FUTURE_NOTE}>Усі кейси</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .cases__top { display: grid; gap: var(--s-5); margin-bottom: var(--s-6); }
+  .cases__top .section-head { margin-bottom: 0; }
+  .filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); padding: 4px; margin: -4px; }
+  .filter__btn { flex: none; min-height: var(--tap); padding: 0 var(--s-4); border: 1.5px solid var(--color-text); border-radius: var(--radius);
+    background: transparent; color: var(--color-text); font: 600 var(--fs-small)/1 var(--font-body); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .filter__btn:hover { background: var(--color-well); }
+  .filter__btn:active { transform: translateY(1px); }
+  .filter__btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .cases__sol { flex: none; margin-left: var(--s-2); }
+  .cases__sol[hidden] { display: none; }
+  .filter__btn[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+
+  .cases__grid { display: grid; gap: var(--s-6); }
+  @media (max-width: 479px) { .filter { flex-wrap: wrap; } .filter__btn { padding: 0 var(--s-3); } }
+  .cases__list { border-top: 1px solid var(--color-text); }
+  .case { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head kw" "track track" "details details";
+    gap: var(--s-2) var(--s-4); padding: var(--s-4) var(--s-2); border-bottom: 1px solid var(--color-line); transition: background-color var(--dur-fast) var(--ease-out); }
+  .case[hidden] { display: none; }
+  .case.is-current { background: var(--color-well); }
+  .case__head { grid-area: head; min-width: 0; }
+  .case__name { font-size: 1.25rem; line-height: 1.2; }
+  .case__kind { color: var(--color-text-2); font-size: var(--fs-small); margin-top: 2px; }
+  .case__kw { grid-area: kw; align-self: start; font-size: var(--fs-small); font-weight: 600; white-space: nowrap; text-align: right; }
+  .case__num { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-3); line-height: 1; }
+  .case__track { grid-area: track; position: relative; display: block; height: 10px; }
+  .case__bar { position: absolute; inset: 0 auto 0 0; width: 100%; min-width: 4px; background: var(--color-text);
+    transform: scaleX(var(--w)); transform-origin: left center; transition: transform var(--dur-bar) var(--ease-out); transition-delay: calc(var(--i) * 40ms); }
+  :global(.js) [data-bars]:not(.is-in) .case__bar { transform: scaleX(0); }
+  .case__details { grid-area: details; font-size: var(--fs-small); color: var(--color-text-2); }
+  .case :global(.case__thumb) { display: none; }
+
+  .preview { display: none; }
+  .cases__more { margin-top: var(--s-5); }
+
+  @media (max-width: 1023px) {
+    .case:has(:global(.case__thumb)) { grid-template-columns: 96px minmax(0, 1fr) auto; grid-template-areas: "thumb head kw" "track track track" "details details details"; }
+    .case :global(.case__thumb) { display: block; grid-area: thumb; }
+    .case :global(.case__thumb img), .case :global(img.case__thumb) { width: 96px; height: 60px; object-fit: cover; border-radius: var(--radius-img); }
+  }
+  @media (min-width: 1024px) {
+    .cases__top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--gap); }
+    .filter { justify-content: flex-end; }
+    .cases__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .cases__list { grid-column: 1 / 8; }
+    .case { grid-template-columns: minmax(0, 1fr) 9rem; grid-template-areas: "head kw" "track kw" "details details"; padding: var(--s-5) var(--s-4); }
+    .case:hover { background: var(--color-well); }
+    .case__name { font-size: var(--fs-3); }
+    .case__kw { align-self: end; }
+    .preview { display: block; grid-column: 8 / 13; }
+    .preview__stage { position: sticky; top: calc(var(--header-h) + var(--s-5)); display: grid; }
+    .preview__fig { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+    .preview__fig.is-active { opacity: 1; }
+    :global(html:not(.js)) .preview__fig:first-child { opacity: 1; }
+    .preview__fig :global(picture) { display: block; }
+    .preview__fig :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-img); }
+    .preview__cap { margin-top: var(--s-3); font-size: var(--fs-small); color: var(--color-text-2); }
+    .preview__cap strong { color: var(--color-text); font-weight: 600; }
+  }
+  .plate { display: grid; align-content: space-between; aspect-ratio: 16 / 10; padding: var(--s-5); background: var(--color-well); border-radius: var(--radius-img); }
+  .plate__kw { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 4vw, 6rem); line-height: 1; letter-spacing: -0.02em; }
+  .plate__kw span { font-size: .4em; letter-spacing: 0; }
+  .plate__note { font-size: var(--fs-small); color: var(--color-text-2); }
+
+  @media (max-width: 639px) { .case__bar { transition-duration: 500ms; } }
+  @media (prefers-reduced-motion: reduce) {
+    .case__bar, .preview__fig, .case { transition: none; }
+    :global(.js) [data-bars]:not(.is-in) .case__bar { transform: scaleX(var(--w)); }
+  }
+</style>

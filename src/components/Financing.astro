@@ -1,0 +1,43 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallChoice from "./CallChoice.astro";
+import { BANKS } from "../data/site";
+const articleNote = "Статтю перенесемо в повну версію";
+---
+<Section id="financing" rec="R-107" class="financing" label="Фінансування">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2>Кредит на станцію — у шести банках</h2>
+      <p>Допомагаємо з кредитуванням через банки-партнери: підберемо програму під ваш об'єкт.</p>
+    </div>
+    <ul role="list" class="banks" aria-label="Банки-партнери">
+      {BANKS.map((b) => <li class="bank">{b}</li>)}
+    </ul>
+    <div class="financing__foot">
+      <ul role="list" class="articles">
+        <li><FutureLink note={articleNote}>«СвітлоДім»: як працює програма</FutureLink></li>
+        <li><FutureLink note={articleNote}>Кредити 0% на енергообладнання для бізнесу</FutureLink></li>
+      </ul>
+      <CallChoice label="Підібрати програму — подзвонити" align="right" />
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.financing) { background: var(--color-well); padding-block: var(--band-y); }
+  .banks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--color-text); }
+  .bank { display: flex; align-items: center; min-height: 88px; padding: var(--s-4); font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.1; border-bottom: 1px solid var(--color-text-2); }
+  .bank:nth-child(odd) { border-right: 1px solid var(--color-text-2); padding-left: 0; }
+  .financing__foot { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+  .articles { display: grid; gap: var(--s-1); }
+  .financing :global(.future-link) { color: var(--color-text-2); }
+  @media (min-width: 768px) {
+    .banks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bank, .bank:nth-child(odd) { border-right: 1px solid var(--color-text-2); padding: var(--s-5); min-height: 120px; }
+    .bank:nth-child(3n) { border-right: 0; }
+    .bank:nth-child(3n + 1) { padding-left: 0; }
+    .financing__foot { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  }
+</style>

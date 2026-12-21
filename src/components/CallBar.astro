@@ -1,0 +1,22 @@
+---
+import Icon from "./Icon.astro";
+import { CONTACTS } from "../data/site";
+---
+<nav class="callbar on-dark" aria-label="Подзвонити" data-callbar data-rec="R-101">
+  {CONTACTS.map((c) => (
+    <a class="callbar__link" href={`tel:${c.tel}`}><Icon name="phone" size={18} /><span>{c.city}</span><span class="visually-hidden"> {c.phone}</span></a>
+  ))}
+</nav>
+
+<style>
+  .callbar { position: fixed; z-index: 45; inset: auto 0 0 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--color-dark);
+    padding-bottom: env(safe-area-inset-bottom); transition: transform var(--dur-fast) var(--ease-out); }
+  :global(.js) .callbar:not(.is-shown) { transform: translateY(110%); }
+  .callbar__link { display: flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 56px; color: var(--color-on-dark);
+    font-weight: 600; text-decoration: none; }
+  .callbar__link + .callbar__link { border-left: 1px solid var(--color-on-dark-2); }
+  .callbar__link:active { background: var(--color-text); }
+  .callbar__link:focus-visible { outline: 3px solid var(--color-focus-dark); outline-offset: -3px; }
+  @media (min-width: 1200px) { .callbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
+</style>
